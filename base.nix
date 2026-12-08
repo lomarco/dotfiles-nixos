@@ -53,12 +53,11 @@
     bluetooth.enable = true;
   };
   virtualisation = {
-    docker = {
+    containers.enable = true;
+    podman = {
       enable = true;
-      rootless = {
-        enable = true;
-        setSocketVariable = true;
-      };
+      dockerCompat = true;
+      defaultNetwork.settings.dns_enabled = true;
     };
   };
 
@@ -78,7 +77,6 @@
       shell = pkgs.zsh;
       extraGroups = [
         "wheel"
-        "docker"
       ];
       initialPassword = "dildo";
     };
